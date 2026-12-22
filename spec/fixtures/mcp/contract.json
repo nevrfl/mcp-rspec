@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "age": { "type": "integer", "minimum": 18, "maximum": 100 },
+    "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 100, "pattern": "^[^@]+@[^@]+$", "examples": ["a@example.com"] },
+    "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 },
+    "limit": { "type": "integer", "default": 10 },
+    "settings": { "type": "object", "default": { "enabled": true } },
+    "note": { "type": ["string", "null"], "default": null }
+  },
+  "required": ["age", "email"]
+}
