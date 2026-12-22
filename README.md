@@ -1,5 +1,7 @@
 # mcp-rspec
 
+[![CI](https://github.com/nevrfl/mcp-rspec/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/nevrfl/mcp-rspec/actions/workflows/ci.yml)
+
 RSpec helpers and matchers for MCP tools built with the official Ruby `mcp` SDK.
 They work with Rails applications and standalone Ruby projects.
 
