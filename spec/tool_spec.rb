@@ -56,7 +56,7 @@ RSpec.describe CreateUserTool, type: :mcp do
   it "calls with a user context and nested wire keys" do
     response = call_tool(name: "John", email: "john@example.com", profile: { "city" => "NY" })
 
-    expect(response).to be_success
+    expect(response).to be_tool_success
     expect(response).to have_text("Created John")
     expect(response).to have_structured_content(a_hash_including(name: "John", city: "NY", actor: "tester"))
     expect(tool_response).to equal(response)
@@ -64,14 +64,14 @@ RSpec.describe CreateUserTool, type: :mcp do
 
   it "accepts a positional hash with string keys" do
     call_tool({ "name" => "John", "email" => "john@example.com" })
-    expect(tool_response).to be_success
+    expect(tool_response).to be_tool_success
   end
 
   it "returns tool errors without applying the success output schema" do
     call_tool(name: "John", email: "taken@example.com")
 
-    expect(tool_response).to be_error.with_message(/already taken/)
-    expect(tool_response).not_to be_success
+    expect(tool_response).to be_tool_error.with_message(/already taken/)
+    expect(tool_response).not_to be_tool_success
   end
 
   it "rejects invalid input using the SDK before calling the tool" do

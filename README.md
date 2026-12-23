@@ -49,7 +49,7 @@ RSpec.describe CreateUserTool, type: :mcp do
       call_tool(name: "John", email: "john@example.com")
     }.to change(User, :count).by(1)
 
-    expect(tool_response).to be_success
+    expect(tool_response).to be_tool_success
     expect(tool_response).to have_text(/created/i)
   end
 
@@ -63,7 +63,7 @@ It accepts keyword arguments or a hash:
 
 ```ruby
 response = call_tool({ "name" => "John", "email" => "john@example.com" })
-expect(response).to be_success
+expect(response).to be_tool_success
 ```
 
 Input arguments are round-tripped through JSON with symbolized keys. The
@@ -88,7 +88,7 @@ let(:server_context) { { current_user: user } }
 
 it "uses the authenticated user" do
   call_tool(name: "John", email: "john@example.com")
-  expect(tool_response).to be_success
+  expect(tool_response).to be_tool_success
 end
 ```
 
@@ -196,8 +196,8 @@ from the current project directory.
 ### Responses
 
 ```ruby
-expect(tool_response).to be_success
-expect(tool_response).to be_error.with_message(/not authorized/i)
+expect(tool_response).to be_tool_success
+expect(tool_response).to be_tool_error.with_message(/not authorized/i)
 expect(tool_response).to have_text(/created/i)
 expect(tool_response).to have_structured_content(a_hash_including(id: 1))
 ```

@@ -191,12 +191,12 @@ RSpec::Matchers.define :accept_arguments do |arguments|
   failure_message_when_negated { "expected arguments #{arguments.inspect} to be rejected" }
 end
 
-RSpec::Matchers.define :be_success do
+RSpec::Matchers.define :be_tool_success do
   match { |response| McpRSpec::MatcherSupport.response?(response) && !response.error? }
   failure_message { |response| "expected a successful MCP tool response, got #{response.inspect}" }
 end
 
-RSpec::Matchers.define :be_error do
+RSpec::Matchers.define :be_tool_error do
   chain :with_message do |message|
     @expected_message = message
   end
